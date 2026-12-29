@@ -1,0 +1,17 @@
+sources:
+  - name: walmart_databricks
+    description: Données brutes chargées depuis Postgres par le job Databricks d'ingestion.
+    database: walmart
+    schema: bronze
+    config:
+      loaded_at_field: "cast(updated_timestamp as timestamp)"
+      freshness:
+        # Avertissement seulement : le jeu de démonstration est statique.
+        warn_after: {count: 24, period: hour}
+    tables:
+      - name: customers
+      - name: employees
+      - name: order_items
+      - name: orders
+      - name: products
+      - name: stores

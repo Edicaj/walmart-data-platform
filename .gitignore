@@ -1,0 +1,19 @@
+# Secrets
+.env
+!.env.example
+/profiles.yml
+airflow/config/airflow.cfg
+
+# Python
+.venv/
+__pycache__/
+*.py[oc]
+
+# dbt et Airflow
+target/
+dbt_packages/
+logs/
+.user.yml
+
+# Éditeur
+.vscode/

@@ -1,0 +1,9 @@
+models:
+  - name: fact_orders
+    description: Table de faits des ventes, une ligne par article vendu.
+    columns:
+      - name: order_item_id
+        data_tests: [not_null, unique]
+      - name: line_amount
+        description: Montant de la ligne. Seule mesure de chiffre d'affaires à sommer.
+        data_tests: [not_null]

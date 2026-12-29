@@ -1,0 +1,23 @@
+name: walmart_project
+version: '1.0.0'
+profile: walmart_project
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  walmart_project:
+    silver_t:                  # copie incrémentale, une table par source
+      +materialized: incremental
+      +schema: silver_t
+    silver_b:                  # One Big Table
+      +materialized: table
+      +schema: silver_b
+    gold:                      # schéma en étoile
+      +materialized: table
+      +schema: gold
+      ephemeral:               # sources des snapshots, aucune table créée
+        +materialized: ephemeral

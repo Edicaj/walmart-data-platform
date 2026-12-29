@@ -1,0 +1,18 @@
+snapshots:
+  - name: dim_stores
+    relation: ref('eph_stores')
+    config:
+      schema: gold
+      database: walmart
+      unique_key: store_id
+      strategy: timestamp
+      updated_at: store_updated_timestamp
+      dbt_valid_to_current: "to_date('9999-12-31')"
+    columns:
+      - name: store_id
+        data_tests:
+          - not_null
+          - unique:
+              name: unique_dim_stores_version_courante
+              config:
+                where: "dbt_valid_to = to_date('9999-12-31')"

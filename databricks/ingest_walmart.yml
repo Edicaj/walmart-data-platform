@@ -1,0 +1,83 @@
+resources:
+  pipelines:
+    pipeline_ingest_walmart:
+      name: ingest_walmart
+      ingestion_definition:
+        connection_name: walmart_conn
+        objects:
+          - table:
+              source_catalog: postgres
+              source_schema: raw
+              source_table: customers
+              destination_catalog: walmart
+              destination_schema: bronze
+              table_configuration:
+                primary_keys:
+                  - customer_id
+                query_based_connector_config:
+                  cursor_columns:
+                    - updated_timestamp
+          - table:
+              source_catalog: postgres
+              source_schema: raw
+              source_table: employees
+              destination_catalog: walmart
+              destination_schema: bronze
+              table_configuration:
+                primary_keys:
+                  - employee_id
+                query_based_connector_config:
+                  cursor_columns:
+                    - updated_timestamp
+          - table:
+              source_catalog: postgres
+              source_schema: raw
+              source_table: order_items
+              destination_catalog: walmart
+              destination_schema: bronze
+              table_configuration:
+                primary_keys:
+                  - order_item_id
+                query_based_connector_config:
+                  cursor_columns:
+                    - updated_timestamp
+          - table:
+              source_catalog: postgres
+              source_schema: raw
+              source_table: orders
+              destination_catalog: walmart
+              destination_schema: bronze
+              table_configuration:
+                primary_keys:
+                  - order_id
+                query_based_connector_config:
+                  cursor_columns:
+                    - updated_timestamp
+          - table:
+              source_catalog: postgres
+              source_schema: raw
+              source_table: products
+              destination_catalog: walmart
+              destination_schema: bronze
+              table_configuration:
+                primary_keys:
+                  - product_id
+                query_based_connector_config:
+                  cursor_columns:
+                    - updated_timestamp
+          - table:
+              source_catalog: postgres
+              source_schema: raw
+              source_table: stores
+              destination_catalog: walmart
+              destination_schema: bronze
+              table_configuration:
+                primary_keys:
+                  - store_id
+                query_based_connector_config:
+                  cursor_columns:
+                    - updated_timestamp
+        source_type: POSTGRESQL
+      schema: bronze
+      channel: PREVIEW
+      catalog: walmart
